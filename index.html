@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ripik.AI x Bhanu Kumar · Proof of Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --bg:    #080a0c;
+  --bg2:   #0d1014;
+  --bg3:   #121619;
+  --bg4:   #181d21;
+  --bg5:   #1e2428;
+  --bdr:   rgba(255,255,255,0.06);
+  --bmd:   rgba(255,255,255,0.11);
+  --blg:   rgba(255,255,255,0.2);
+  --t1:    #edeae4;
+  --t2:    #96938e;
+  --t3:    #4e4c49;
+  --rip:   #00b4d8;
+  --ripdim:rgba(0,180,216,0.10);
+  --ripglo:rgba(0,180,216,0.18);
+  --ript:  #38c8e8;
+  --amber: #f59e0b;
+  --adim:  rgba(245,158,11,0.09);
+  --at:    #fbbf24;
+  --grn:   #10b981;
+  --gdim:  rgba(16,185,129,0.09);
+  --gt:    #34d399;
+  --red:   #ef4444;
+  --rddim: rgba(239,68,68,0.08);
+  --rdt:   #f87171;
+  --steel: #94a3b8;
+  --sdim:  rgba(148,163,184,0.09);
+}
+
+html{scroll-behavior:smooth;scroll-padding-top:60px;}
+body{
+  background:var(--bg);color:var(--t1);
+  font-family:'Space Grotesk',sans-serif;font-size:16px;
+  line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+
+/* reading bar */
+.rbar{
+  position:fixed;top:0;left:0;height:2px;z-index:999;
+  background:var(--rip);width:0%;transition:width 0.1s linear;
+}
+
+/* NAV */
+.nav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(8,10,12,0.92);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--bdr);padding:0 5vw;
+}
+.nav-i{
+  max-width:1160px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  height:58px;gap:16px;
+}
+.nav-logo{
+  font-family:'JetBrains Mono',monospace;font-size:11.5px;
+  color:var(--t1);letter-spacing:0.04em;white-space:nowrap;flex-shrink:0;
+}
+.nav-logo .sep{color:var(--t3);margin:0 8px;}
+.nav-logo .rip{color:var(--rip);}
+.nav-links{display:flex;gap:2px;flex-wrap:nowrap;}
+.np{
+  font-size:12px;font-weight:500;padding:5px 13px;
+  border-radius:100px;border:1px solid transparent;
+  color:var(--t2);background:transparent;
+  text-decoration:none;transition:all 0.14s;white-space:nowrap;
+}
+.np:hover{border-color:var(--bdr);color:var(--t1);}
+.np.cta{background:var(--rip);border-color:var(--rip);color:#000;font-weight:600;}
+.np.cta:hover{opacity:0.85;}
+
+.hbg{
+  display:none;flex-direction:column;gap:5px;
+  cursor:pointer;background:none;border:none;padding:4px;flex-shrink:0;
+}
+.hbg span{
+  display:block;width:20px;height:1.5px;
+  background:var(--t1);border-radius:2px;
+  transition:transform 0.3s,opacity 0.3s;
+}
+.hbg.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.hbg.open span:nth-child(2){opacity:0;}
+.hbg.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+
+.mob-menu{
+  display:none;position:fixed;inset:0;top:58px;
+  background:var(--bg);z-index:190;
+  flex-direction:column;padding:32px 5vw;gap:0;
+  border-top:1px solid var(--bdr);
+}
+.mob-menu.open{display:flex;}
+.mob-menu a{
+  display:block;font-size:18px;font-weight:600;
+  font-family:'Instrument Serif',serif;
+  color:var(--t1);text-decoration:none;
+  padding:16px 0;border-bottom:1px solid var(--bdr);
+}
+.mob-menu a:last-child{border-bottom:none;}
+.mob-menu a.cta-m{color:var(--rip);}
+
+@media(max-width:760px){
+  .nav-links{display:none;}
+  .hbg{display:flex;}
+}
+
+/* LAYOUT */
+.wrap{max-width:1160px;margin:0 auto;padding:0 5vw;}
+section{padding:80px 0;border-bottom:1px solid var(--bdr);}
+
+/* COVER */
+.cover{
+  padding:100px 5vw 80px;max-width:1160px;margin:0 auto;
+  position:relative;overflow:hidden;
+  border-bottom:1px solid var(--bdr);
+}
+.cover::after{
+  content:'';position:absolute;top:-120px;right:-80px;
+  width:560px;height:560px;
+  background:radial-gradient(circle,var(--ripglo) 0%,transparent 65%);
+  pointer-events:none;
+}
+.cover::before{
+  content:'';position:absolute;bottom:-80px;left:20%;
+  width:340px;height:340px;
+  background:radial-gradient(circle,rgba(245,158,11,0.05) 0%,transparent 65%);
+  pointer-events:none;
+}
+.c-kicker{
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  letter-spacing:0.13em;text-transform:uppercase;
+  color:var(--t3);margin-bottom:28px;display:block;
+}
+.c-title{
+  font-family:'Instrument Serif',serif;
+  font-size:clamp(40px,7vw,86px);
+  font-weight:400;line-height:1.02;
+  letter-spacing:-0.02em;
+  color:var(--t1);margin-bottom:26px;
+  position:relative;z-index:1;
+}
+.c-title em{font-style:italic;color:var(--rip);}
+.c-title .ghost{
+  color:transparent;
+  -webkit-text-stroke:1px rgba(255,255,255,0.13);
+}
+.c-sub{
+  font-size:clamp(15px,1.7vw,17.5px);color:var(--t2);
+  line-height:1.8;max-width:620px;margin-bottom:36px;
+  font-weight:400;position:relative;z-index:1;
+}
+.c-sub strong{color:var(--t1);font-weight:600;}
+.c-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--ripdim);color:var(--ript);
+  border:1px solid rgba(0,180,216,0.2);
+  font-family:'JetBrains Mono',monospace;font-size:11.5px;
+  letter-spacing:0.07em;text-transform:uppercase;
+  padding:8px 20px;border-radius:6px;margin-bottom:54px;
+  position:relative;z-index:1;
+}
+.pill-dot{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--rip);
+  animation:blink 2.2s ease infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.25}}
+
+.c-foot{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  padding-top:28px;border-top:1px solid var(--bdr);
+  flex-wrap:wrap;gap:20px;
+}
+.c-info{font-size:13px;color:var(--t2);line-height:1.9;}
+.c-info strong{display:block;font-size:15px;color:var(--t1);font-weight:600;margin-bottom:2px;}
+.c-toc{display:flex;flex-direction:column;align-items:flex-end;gap:1px;}
+.tl{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10.5px;color:var(--t3);line-height:2.4;
+  padding-right:14px;border-right:2px solid var(--rip);
+  text-decoration:none;letter-spacing:0.04em;
+  transition:color 0.14s;
+}
+.tl:hover{color:var(--t2);}
+
+@media(max-width:580px){
+  .cover{padding:72px 5vw 52px;}
+  .c-foot{flex-direction:column;align-items:flex-start;}
+  .c-toc{align-items:flex-start;}
+  .tl{padding-right:0;padding-left:14px;border-right:none;border-left:2px solid var(--rip);}
+}
+
+/* SECTION HEADER */
+.sec-ey{display:flex;align-items:center;gap:12px;margin-bottom:36px;}
+.sec-num{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10.5px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--ript);background:var(--ripdim);border:1px solid rgba(0,180,216,0.18);
+  padding:3px 12px;border-radius:100px;white-space:nowrap;
+}
+.sec-nm{
+  font-size:11px;font-weight:400;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--t3);
+}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 0.52s ease,transform 0.52s ease;}
+.reveal.in{opacity:1;transform:none;}
+
+/* AUDIT SECTION */
+.ashell{
+  background:var(--bg2);border:1px solid var(--bdr);
+  border-radius:14px;overflow:hidden;
+}
+.ahdr{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  gap:20px;padding:28px 32px 24px;
+  border-bottom:1px solid var(--bdr);flex-wrap:wrap;
+}
+.ahdr h3{
+  font-family:'Instrument Serif',serif;font-size:18px;font-weight:400;
+  color:var(--t1);margin-bottom:4px;
+}
+.ahdr p{font-size:13.5px;color:var(--t2);}
+.tabrow{display:flex;gap:4px;flex-shrink:0;}
+.tbtn{
+  font-family:'JetBrains Mono',monospace;font-size:10.5px;
+  letter-spacing:0.06em;text-transform:uppercase;
+  padding:7px 14px;border-radius:6px;
+  border:1px solid var(--bdr);background:transparent;
+  color:var(--t3);cursor:pointer;transition:all 0.14s;white-space:nowrap;
+}
+.tbtn:hover{border-color:var(--bmd);color:var(--t2);}
+.tbtn.on{background:var(--rip);border-color:var(--rip);color:#000;}
+.abody{padding:28px 32px;}
+.apanel{display:none;}
+.apanel.on{display:block;}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px;}
+@media(max-width:680px){.cgrid{grid-template-columns:1fr;}}
+.mbox{
+  background:var(--bg3);border:1px solid var(--bdr);
+  border-radius:10px;padding:20px 22px;
+}
+.mbox.before{border-color:rgba(239,68,68,0.18);}
+.mbox.after{border-color:rgba(0,180,216,0.18);}
+.mbox-lbl{
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  letter-spacing:0.1em;text-transform:uppercase;
+  margin-bottom:10px;font-weight:500;
+}
+.mbox.before .mbox-lbl{color:var(--rdt);}
+.mbox.after .mbox-lbl{color:var(--ript);}
+.mbox p{font-size:14px;color:var(--t2);line-height:1.72;}
+.mbox p strong{color:var(--t1);font-weight:600;}
+.insight{
+  background:var(--ripdim);border:1px solid rgba(0,180,216,0.15);
+  border-radius:8px;padding:16px 20px;
+  font-size:14px;color:var(--t2);line-height:1.72;
+}
+.insight strong{color:var(--ript);}
+
+@media(max-width:580px){
+  .ahdr{padding:20px;}
+  .abody{padding:20px;}
+  .tabrow{flex-wrap:wrap;}
+}
+
+/* GTM SECTION */
+.gshell{
+  background:var(--bg2);border:1px solid var(--bdr);
+  border-radius:14px;overflow:hidden;
+}
+.ghdr{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  gap:16px;padding:28px 32px 24px;
+  border-bottom:1px solid var(--bdr);flex-wrap:wrap;
+}
+.ghdr h3{
+  font-family:'Instrument Serif',serif;font-size:18px;font-weight:400;
+  color:var(--t1);margin-bottom:4px;
+}
+.ghdr p{font-size:13.5px;color:var(--t2);}
+.fbadge{
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  letter-spacing:0.08em;text-transform:uppercase;
+  padding:5px 14px;border-radius:6px;
+  background:var(--adim);color:var(--at);
+  border:1px solid rgba(245,158,11,0.18);white-space:nowrap;flex-shrink:0;
+}
+.gbody{
+  display:grid;grid-template-columns:1fr 1fr;
+}
+@media(max-width:720px){.gbody{grid-template-columns:1fr;}}
+.gcell{
+  padding:28px 32px;border-bottom:1px solid var(--bdr);
+  border-right:1px solid var(--bdr);
+}
+.gcell:nth-child(even){border-right:none;}
+.gcell.full{grid-column:1/-1;border-right:none;}
+.gcell h4{
+  font-size:13.5px;font-weight:600;color:var(--t1);
+  margin-bottom:12px;letter-spacing:0.01em;
+}
+.gcell p{font-size:14px;color:var(--t2);line-height:1.72;margin-bottom:10px;}
+.gcell p:last-child{margin-bottom:0;}
+.gcell p strong{color:var(--t1);}
+
+.gtl{display:flex;flex-direction:column;gap:0;margin-bottom:24px;}
+.gtlrow{
+  display:grid;grid-template-columns:90px 1fr;gap:0;
+  border-bottom:1px solid var(--bdr);padding:16px 0;
+}
+.gtlrow:last-child{border-bottom:none;}
+.gtlwk{
+  font-family:'JetBrains Mono',monospace;font-size:10.5px;
+  color:var(--ript);letter-spacing:0.05em;padding-top:2px;
+  font-weight:500;
+}
+.gtltxt{font-size:14px;color:var(--t2);line-height:1.72;}
+.gtltxt strong{color:var(--t1);}
+
+.krow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+@media(max-width:600px){.krow{grid-template-columns:1fr;}}
+.kpi{
+  background:var(--bg3);border:1px solid var(--bdr);
+  border-radius:8px;padding:16px 18px;
+}
+.kpi-l{
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--t3);margin-bottom:6px;
+}
+.kpi-v{font-size:15px;font-weight:600;color:var(--rip);margin-bottom:4px;}
+.kpi-d{font-size:12.5px;color:var(--t2);line-height:1.6;}
+
+@media(max-width:580px){
+  .ghdr{padding:20px;}
+  .gcell{padding:20px;}
+  .gbody{grid-template-columns:1fr;}
+  .gcell:nth-child(even){border-right:none;}
+  .gcell{border-right:none;}
+  .gtlrow{grid-template-columns:72px 1fr;}
+}
+
+/* BUYER MESSAGING */
+.pintro{
+  font-size:16px;color:var(--t2);line-height:1.78;
+  max-width:680px;margin-bottom:32px;
+}
+.pintro strong{color:var(--t1);}
+
+.ptabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px;}
+@media(max-width:660px){.ptabs{grid-template-columns:1fr;}}
+.ptab{
+  background:var(--bg2);border:1px solid var(--bdr);
+  border-radius:10px;padding:18px 20px;
+  cursor:pointer;transition:all 0.18s;text-align:left;
+}
+.ptab:hover{border-color:var(--bmd);}
+.ptab.on{border-color:var(--rip);background:var(--ripdim);}
+.pt-icon{font-size:18px;display:block;margin-bottom:8px;}
+.pt-name{font-size:14px;font-weight:600;color:var(--t1);margin-bottom:4px;}
+.pt-desc{font-size:12.5px;color:var(--t2);line-height:1.6;}
+
+.p-output{
+  background:var(--bg2);border:1px solid var(--bdr);
+  border-radius:12px;padding:28px 32px;
+  opacity:0;transform:translateY(8px);transition:all 0.28s ease;
+}
+.p-output.vis{opacity:1;transform:none;}
+.p-otag{
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--ript);margin-bottom:10px;font-weight:500;
+}
+.p-ohed{
+  font-family:'Instrument Serif',serif;font-size:clamp(18px,2.5vw,24px);
+  font-weight:400;color:var(--t1);line-height:1.35;margin-bottom:16px;
+}
+.p-obody{font-size:14.5px;color:var(--t2);line-height:1.78;}
+.p-obody strong{color:var(--t1);}
+.p-prompt{
+  font-size:14px;color:var(--t3);
+  background:var(--bg2);border:1px dashed var(--bdr);
+  border-radius:10px;padding:28px;text-align:center;
+}
+
+@media(max-width:580px){
+  .p-output{padding:20px;}
+}
+
+/* COPY SECTION */
+.cex{
+  background:var(--bg2);border:1px solid var(--bdr);
+  border-radius:12px;overflow:hidden;margin-bottom:16px;
+}
+.cex-top{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:16px 22px;
+  border-bottom:1px solid var(--bdr);flex-wrap:wrap;
+}
+.cex-ch{
+  font-family:'JetBrains Mono',monospace;font-size:10.5px;
+  letter-spacing:0.07em;text-transform:uppercase;
+  color:var(--t3);
+}
+.cbadge{
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  padding:3px 10px;border-radius:100px;
+  letter-spacing:0.06em;text-transform:uppercase;
+  white-space:nowrap;
+}
+.cbadge.pos{background:var(--ripdim);color:var(--ript);border:1px solid rgba(0,180,216,0.18);}
+.cbadge.launch{background:var(--adim);color:var(--at);border:1px solid rgba(245,158,11,0.18);}
+.cbadge.sales{background:var(--gdim);color:var(--gt);border:1px solid rgba(16,185,129,0.18);}
+.cbadge.website{background:var(--sdim);color:var(--steel);border:1px solid rgba(148,163,184,0.18);}
+.cex-body{padding:22px 24px;}
+.ched{
+  font-family:'Instrument Serif',serif;
+  font-size:clamp(16px,2.2vw,20px);font-weight:400;
+  color:var(--t1);line-height:1.38;margin-bottom:14px;
+}
+.ctxt{
+  font-size:14px;color:var(--t2);line-height:1.78;
+  margin-bottom:14px;
+}
+.ctxt:last-child{margin-bottom:0;}
+.cwhy{
+  font-size:13.5px;color:var(--t3);line-height:1.7;
+  padding-top:14px;border-top:1px solid var(--bdr);
+}
+.cwhy strong{color:var(--t2);}
+
+/* WORK GRID */
+.wgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+@media(max-width:640px){.wgrid{grid-template-columns:1fr;}}
+.wcard{
+  background:var(--bg2);border:1px solid var(--bdr);
+  border-radius:10px;padding:22px 24px;
+  text-decoration:none;display:block;
+  transition:border-color 0.18s,background 0.18s;
+  position:relative;
+}
+.wcard:hover{border-color:var(--bmd);background:var(--bg3);}
+.wcard-tag{
+  font-family:'JetBrains Mono',monospace;font-size:10px;
+  letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--t3);margin-bottom:10px;
+}
+.wcard h4{font-size:14.5px;font-weight:600;color:var(--t1);margin-bottom:8px;}
+.wcard p{font-size:13px;color:var(--t2);line-height:1.65;}
+.warr{
+  display:block;margin-top:16px;
+  font-size:15px;color:var(--t3);
+  transition:color 0.18s,transform 0.18s;
+}
+.wcard:hover .warr{color:var(--rip);transform:translateX(4px);}
+
+/* SIGNATURE */
+.sig{
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:20px;padding:60px 0 80px;
+}
+.sig-name{
+  font-family:'Instrument Serif',serif;font-size:clamp(26px,3vw,34px);
+  font-weight:400;color:var(--t1);margin-bottom:10px;
+}
+.sig-name span{color:var(--rip);}
+.sig-det{font-size:13.5px;color:var(--t2);line-height:2;}
+.sig-det a{color:var(--t2);text-decoration:none;transition:color 0.14s;}
+.sig-det a:hover{color:var(--ript);}
+.sig-btns{display:flex;gap:10px;flex-wrap:wrap;}
+.sbtn{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:14px;font-weight:600;padding:12px 22px;
+  border-radius:8px;text-decoration:none;transition:all 0.18s;
+}
+.sbtn.pri{background:var(--rip);color:#000;border:1px solid var(--rip);}
+.sbtn.pri:hover{opacity:0.88;transform:translateY(-1px);}
+.sbtn.ghost{background:transparent;color:var(--t2);border:1px solid var(--bmd);}
+.sbtn.ghost:hover{border-color:var(--rip);color:var(--ript);}
+
+@media(max-width:580px){
+  section{padding:56px 0;}
+  .sig{flex-direction:column;align-items:flex-start;padding:48px 0 64px;}
+}
+</style>
+</head>
+<body>
+
+<div class="rbar" id="rbar"></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-i">
+    <div class="nav-logo">Bhanu Kumar<span class="sep">/</span><span class="rip">Ripik.AI</span></div>
+    <div class="nav-links">
+      <a href="#audit"   class="np">Messaging Audit</a>
+      <a href="#gtm"     class="np">GTM Brief</a>
+      <a href="#buyers"  class="np">Buyer Messaging</a>
+      <a href="#copy"    class="np">Copy</a>
+      <a href="#work"    class="np">Other Work</a>
+      <a href="mailto:bhanukumar0902@gmail.com" class="np cta">Say hello</a>
+    </div>
+    <button class="hbg" id="hbg" onclick="toggleMob()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mob-menu" id="mob">
+  <a href="#audit"  onclick="closeMob()">Messaging Audit</a>
+  <a href="#gtm"    onclick="closeMob()">GTM Brief</a>
+  <a href="#buyers" onclick="closeMob()">Buyer Messaging</a>
+  <a href="#copy"   onclick="closeMob()">Copy</a>
+  <a href="#work"   onclick="closeMob()">Other Work</a>
+  <a href="mailto:bhanukumar0902@gmail.com" class="cta-m">Say hello &#8594;</a>
+</div>
+
+
+<!-- COVER -->
+<div class="cover reveal">
+  <span class="c-kicker">Proof of Work &nbsp;&#183;&nbsp; Product Marketing Manager &nbsp;&#183;&nbsp; Ripik.AI</span>
+  <h1 class="c-title">
+    Industrial AI is real.<br>
+    <span class="ghost">The story around it</span><br>
+    <em>usually isn't.</em>
+  </h1>
+  <p class="c-sub">
+    Ripik.AI has deployed Vision AI across 100+ sites, with customers cutting conveyor downtime by 70%, reducing crusher blockages by 82%, and saving $400k per kiln in fuel costs. The product clearly works. The gap is that <strong>plant heads, COOs, and digital transformation leads are still making buying decisions based on generic "AI for industry" narratives</strong> that could have been written about anyone. This PoW is built around closing that gap.
+  </p>
+  <div class="c-pill">
+    <span class="pill-dot"></span>
+    Messaging Audit &nbsp;&#183;&nbsp; GTM Brief &nbsp;&#183;&nbsp; Buyer Copy &nbsp;&#183;&nbsp; Sales Enablement
+  </div>
+  <div class="c-foot">
+    <div class="c-info">
+      <strong>Bhanu Kumar</strong>
+      bhanukumar0902@gmail.com &nbsp;&#183;&nbsp; linkedin.com/in/bhanuexcalibur<br>
+      Applying for: Product Marketing Manager, Ripik.AI
+    </div>
+    <div class="c-toc">
+      <a href="#audit"   class="tl">01 &nbsp; Messaging Audit</a>
+      <a href="#gtm"     class="tl">02 &nbsp; GTM Brief</a>
+      <a href="#buyers"  class="tl">03 &nbsp; Buyer Messaging</a>
+      <a href="#copy"    class="tl">04 &nbsp; Copy Samples</a>
+      <a href="#work"    class="tl">05 &nbsp; Other Relevant Work</a>
+    </div>
+  </div>
+</div>
+
+
+<!-- 01 MESSAGING AUDIT -->
+<section id="audit">
+  <div class="wrap">
+    <div class="sec-ey reveal">
+      <span class="sec-num">Part 01</span>
+      <span class="sec-nm">Messaging Audit</span>
+    </div>
+    <div class="ashell reveal">
+      <div class="ahdr">
+        <div>
+          <h3>ripik.ai &nbsp;&#183;&nbsp; Where the current story leaves money on the table</h3>
+          <p>Three specific places where the messaging could do a lot more of the selling</p>
+        </div>
+        <div class="tabrow">
+          <button class="tbtn on" onclick="swTab('hero',this)">Homepage Hero</button>
+          <button class="tbtn"    onclick="swTab('vertical',this)">Vertical Pages</button>
+          <button class="tbtn"    onclick="swTab('proof',this)">Proof Gap</button>
+        </div>
+      </div>
+      <div class="abody">
+
+        <!-- TAB 1: HOMEPAGE HERO -->
+        <div class="apanel on" id="ap-hero">
+          <div class="cgrid">
+            <div class="mbox before">
+              <div class="mbox-lbl">What's there now</div>
+              <p>"Safe. Stable. AI Eyes on Every Batch." and "Powering Uptime with Visual Intelligence." are fine as taglines but they describe the technology, not the consequence. A plant head reading this has heard "AI for uptime" from a dozen vendors this year. None of them have had 100+ live deployments. That fact is buried. The homepage leads with the solution category when it should lead with the outcome gap.</p>
+            </div>
+            <div class="mbox after">
+              <div class="mbox-lbl">A stronger way to open</div>
+              <p><strong>"Your operators check 40 monitors every hour. Ripik.AI checks them every second."</strong> That's a concrete image. Then: "70% fewer conveyor failures. 82% fewer crusher blockages. $400k saved per kiln. These aren't projections. They're results from the 100+ plants already running Ripik." Now the prospect isn't evaluating a pitch. They're asking how fast they can get a demo.</p>
+            </div>
+          </div>
+          <div class="insight">
+            <strong>The root issue:</strong> The homepage reads like it was written after the product was built, not for the person who has to justify the purchase. A plant head doesn't buy "visual intelligence." They buy fewer unplanned stoppages and a number they can take to their CFO. The proof exists. Lead with it.
+          </div>
+        </div>
+
+        <!-- TAB 2: VERTICAL PAGES -->
+        <div class="apanel" id="ap-vertical">
+          <div class="cgrid">
+            <div class="mbox before">
+              <div class="mbox-lbl">What's happening now</div>
+              <p>The steel and cement pages are largely parallel versions of each other. Similar structure, similar language about "real-time monitoring," similar promises around "process variability." Which is accurate. But a Head of Operations at a cement plant and one at a steel plant have genuinely different pain hierarchies. The cement buyer is obsessing over kiln fuel consumption and clinker quality. The steel buyer is losing sleep over refractory wear and blast furnace efficiency. One message for both misses both.</p>
+            </div>
+            <div class="mbox after">
+              <div class="mbox-lbl">What a vertical-specific story unlocks</div>
+              <p><strong>For cement:</strong> "Kiln monitoring that integrates with your DCS and auto-cuts fuel rate without an operator in the loop. One plant cut energy costs by 5% in the first quarter." <strong>For steel:</strong> "Nut coke tracking that gave a steel giant 3% better fuel rate and improved throughput in two months." These aren't the same message with different logos. They're built from each vertical's actual numbers. The buyer recognizes their plant in the copy.</p>
+            </div>
+          </div>
+          <div class="insight">
+            <strong>The opportunity:</strong> Ripik is already present at industry events like IEEE-IAS Cement Conference, FutureCem Istanbul, and AISTech. The vertical pages should carry the same specificity as those conference conversations. Right now they don't, and that's a gap between how the sales team sells and how the website positions.
+          </div>
+        </div>
+
+        <!-- TAB 3: PROOF GAP -->
+        <div class="apanel" id="ap-proof">
+          <div class="cgrid">
+            <div class="mbox before">
+              <div class="mbox-lbl">Where proof gets diluted</div>
+              <p>Ripik's success stories page has impressive numbers, but the format keeps them at arm's length. Most entries are three-line summaries without a named company, a specific process context, or a before/after that tells you what the plant was actually dealing with. Buyers evaluating a six-figure industrial AI contract want to pattern-match their situation against someone who's already done it. Anonymized summaries make that harder.</p>
+            </div>
+            <div class="mbox after">
+              <div class="mbox-lbl">What case studies need to do</div>
+              <p><strong>Godrej and Boyce. IMFA. These are real customers who've already gone on record.</strong> A well-structured case study for either would be worth more than a dozen anonymized stat cards. It needs the before: what was breaking and why manual inspection wasn't enough. The middle: what Ripik actually deployed and how fast. The after: numbers with a name attached. That's what earns trust from a procurement team that hasn't seen the demo yet.</p>
+            </div>
+          </div>
+          <div class="insight">
+            <strong>The format fix:</strong> Turn the top five success story numbers into full one-page case study PDFs that sales can use in late-stage deals. The raw material exists in the customer quotes already on the site. The PMM job is structuring it into something that travels without a sales rep in the room.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 02 GTM BRIEF -->
+<section id="gtm">
+  <div class="wrap">
+    <div class="sec-ey reveal">
+      <span class="sec-num">Part 02</span>
+      <span class="sec-nm">GTM Brief</span>
+    </div>
+    <div class="gshell reveal">
+      <div class="ghdr">
+        <div>
+          <h3>Ripik.AI North America Expansion &nbsp;&#183;&nbsp; GTM Brief Snapshot</h3>
+          <p>How to build the market story for a company that has proof in India and needs to translate it globally</p>
+        </div>
+        <span class="fbadge">GTM Motion</span>
+      </div>
+      <div class="gbody">
+        <div class="gcell">
+          <h4>The Core Challenge</h4>
+          <p>Ripik has 100+ deployments, real numbers from real plants, and backing from Accel. The proof isn't the problem. The challenge in North America and LATAM is that the buyers Ripik needs to reach have never heard of the company, and the companies they have heard of (Cognex, Keyence, Sight Machine) have been in the market for 15 to 20 years.</p>
+          <p>The GTM motion can't be "here's another industrial AI vendor." It has to be "here's what happens when a company builds Vision AI specifically for heavy process industries from day one, instead of adapting general computer vision to fit a steel plant."</p>
+        </div>
+        <div class="gcell">
+          <h4>Who Gets Targeted First</h4>
+          <p><strong>Primary beachhead:</strong> VP Operations and Plant Managers at mid-size steel and cement producers in the US and Mexico who have active digital transformation mandates but haven't committed to a specific Vision AI vendor yet. They're getting pitched by generic AI platforms that don't know the difference between a blast furnace and a kiln.</p>
+          <p><strong>Secondary:</strong> CDOs and digital transformation leads at global industrial conglomerates with India operations already. If Ripik is already in the India plant, the conversation in Houston or Monterrey starts from trust, not from scratch.</p>
+          <p><strong>Economic buyer:</strong> COO. The PMM's job is to build content that the plant manager champion can hand upward when the COO asks "why this company?"</p>
+        </div>
+        <div class="gcell">
+          <h4>Narrative for Global Expansion</h4>
+          <p><strong>The anchor:</strong> "100+ deployments across steel, cement, oil and gas, and pharma. Every one of them live and producing results." That's not a vendor claim. That's a reference list. Use it as one.</p>
+          <p><strong>The differentiator that matters to western buyers:</strong> Industrial-native. The platform was built for heavy process environments, not adapted to them. That means models trained on actual kiln images, actual blast furnace conditions, actual conveyor wear patterns, not general object detection bolted onto a plant-floor camera system.</p>
+          <p><strong>The trust lever:</strong> NVIDIA, Dell, Google Cloud, and Microsoft Azure as partners. These names mean something in a North American procurement process. Lead with them in every third-party channel.</p>
+        </div>
+        <div class="gcell">
+          <h4>Channels and Assets Needed</h4>
+          <p><strong>Immediate priorities:</strong> Vertical-specific one-pagers for steel and cement that a sales rep can leave behind at a plant visit. An executive brief the COO can read in 4 minutes. Battle cards against the two or three competitors that come up most in sales calls.</p>
+          <p><strong>Content for pipeline:</strong> One long-form piece per vertical per quarter aimed at the "is Vision AI actually ready for my kind of plant" question. This is the top-of-funnel content that earns the demo request from someone who wasn't already in the conversation.</p>
+          <p><strong>Conference strategy:</strong> Ripik is already at AISTech and IEEE-IAS Cement. Pre-event and post-event content should be structured around the specific conversations that happen at those events, not generic company announcements that look like press releases.</p>
+        </div>
+        <div class="gcell full" style="border-bottom:none;">
+          <h4>30-60-90 Day Plan</h4>
+          <div class="gtl">
+            <div class="gtlrow">
+              <div class="gtlwk">Days 1-30</div>
+              <div class="gtltxt"><strong>Listen before building anything.</strong> Sit on sales calls for both India and US pipeline. Talk to the customer success team about the questions that derail onboarding conversations. Go through the last 10 win/loss reviews. The goal is to come out of the first month knowing exactly where the current story breaks down, not what I think it might say based on reading the website.</div>
+            </div>
+            <div class="gtlrow">
+              <div class="gtlwk">Days 31-60</div>
+              <div class="gtltxt"><strong>Build the foundational layer.</strong> Produce the messaging framework with sign-off from product, sales, and leadership. Write the first two vertical one-pagers (steel and cement) and get them tested in active deals. Produce battle cards for the top two competitive scenarios that come up in sales calls. Start drafting the first full case study from the Godrej and Boyce or IMFA relationship.</div>
+            </div>
+            <div class="gtlrow">
+              <div class="gtlwk">Days 61-90</div>
+              <div class="gtltxt"><strong>Measure what's actually working.</strong> Which assets are being used in deals versus sitting in a shared drive. Whether the one-pagers are changing the conversation in late-stage deals or just getting filed. Pull win rate data from the quarters before and after the new asset layer and present a clear picture to leadership of what's working, what needs iteration, and what to prioritize next quarter.</div>
+            </div>
+          </div>
+          <div class="krow">
+            <div class="kpi">
+              <div class="kpi-l">Primary signal</div>
+              <div class="kpi-v">Asset usage rate</div>
+              <div class="kpi-d">Percentage of deals where the sales team is actively using PMM-produced assets, tracked in Salesforce</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-l">Secondary signal</div>
+              <div class="kpi-v">Deal velocity</div>
+              <div class="kpi-d">Time from first demo to signed contract before and after the new enablement layer is in place</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-l">Tertiary signal</div>
+              <div class="kpi-v">Pipeline by vertical</div>
+              <div class="kpi-d">New pipeline created in target verticals in Q1 vs Q2 after vertical-specific content goes live</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 03 BUYER MESSAGING -->
+<section id="buyers">
+  <div class="wrap">
+    <div class="sec-ey reveal">
+      <span class="sec-num">Part 03</span>
+      <span class="sec-nm">Buyer Messaging</span>
+    </div>
+    <p class="pintro reveal">
+      Ripik.AI is selling to at least three people in every deal, and none of them want the same thing. The plant head wants fewer production interruptions. The COO wants ROI with a specific number attached. The CDO or digital transformation lead wants to know this won't become another failed digitization project. <strong>Pick a buyer to see how the message has to change.</strong>
+    </p>
+    <div class="ptabs reveal">
+      <div class="ptab" onclick="swBuyer('planthead',this)">
+        <span class="pt-icon">🏭</span>
+        <div class="pt-name">Plant Head / VP Operations</div>
+        <div class="pt-desc">Owns plant P&amp;L. Gets judged on uptime, throughput, and whether unplanned shutdowns happen on their watch.</div>
+      </div>
+      <div class="ptab" onclick="swBuyer('coo',this)">
+        <span class="pt-icon">📊</span>
+        <div class="pt-name">COO / Business Head</div>
+        <div class="pt-desc">Signs the contract. Needs ROI justification that holds up in a board conversation.</div>
+      </div>
+      <div class="ptab" onclick="swBuyer('cdo',this)">
+        <span class="pt-icon">🔌</span>
+        <div class="pt-name">CDO / Digital Transformation Lead</div>
+        <div class="pt-desc">Evaluates the technical fit and integration path. Has seen too many pilots that never became programs.</div>
+      </div>
+    </div>
+    <div class="p-output" id="p-output">
+      <div class="p-otag" id="p-tag"></div>
+      <div class="p-ohed" id="p-hed"></div>
+      <div class="p-obody" id="p-body"></div>
+    </div>
+    <div class="p-prompt reveal" id="p-prompt">Pick a buyer type above to see how the message shifts.</div>
+  </div>
+</section>
+
+
+<!-- 04 COPY SAMPLES -->
+<section id="copy">
+  <div class="wrap">
+    <div class="sec-ey reveal">
+      <span class="sec-num">Part 04</span>
+      <span class="sec-nm">Copy Samples</span>
+    </div>
+
+    <!-- COPY 1 -->
+    <div class="cex reveal">
+      <div class="cex-top">
+        <span class="cex-ch">Homepage hero &nbsp;&#183;&nbsp; Positioning rewrite</span>
+        <span class="cbadge pos">Positioning</span>
+      </div>
+      <div class="cex-body">
+        <div class="ched">Your operators catch problems after the shift report. Ripik.AI catches them in the second they happen.</div>
+        <div class="ctxt">100+ plants running. Steel, cement, aluminium, oil and gas. Every one of them with a version of the same problem: manual inspection misses things, and by the time someone writes it up, the damage is already done. Ripik.AI puts AI eyes on the process that don't blink, don't take breaks, and don't need to be retrained every time the raw material changes.</div>
+        <div class="ctxt"><strong>82% fewer crusher blockages. 70% less conveyor downtime. $400k saved per kiln per year.</strong> These aren't forecasts from a pilot. They're from plants that have been running Ripik.AI for long enough that the results are boring to talk about. Which is exactly the point.</div>
+        <div class="cwhy"><strong>Why this works:</strong> The opener makes the contrast concrete without being dramatic. "Second they happen" vs "after the shift report" is a real operational gap that any plant manager will recognize immediately. The numbers at the end are named specifically to avoid the "AI vendor result" skepticism. Boring results from boring reliability is the message.</div>
+      </div>
+    </div>
+
+    <!-- COPY 2 -->
+    <div class="cex reveal">
+      <div class="cex-top">
+        <span class="cex-ch">Cement vertical &nbsp;&#183;&nbsp; Kiln product page headline</span>
+        <span class="cbadge website">Website</span>
+      </div>
+      <div class="cex-body">
+        <div class="ched">A cement kiln that costs $400k a year in unnecessary fuel because no one can see inside it clearly enough to intervene.</div>
+        <div class="ctxt">KilnSight monitors kiln health continuously using infrared and optical analytics, giving your control room a real-time picture of what's happening in the process rather than a reading from a sensor that tells you the temperature but not why it's wrong. When the kiln starts moving toward an unhealthy state, the system flags it early enough for your team to act before the refractory is the one paying the price.</div>
+        <div class="ctxt">Integrate it with your DCS and the fuel rate cuts happen automatically. One cement plant reduced energy costs by 5% in the first quarter. Another saved $400k in fuel per kiln per year with closed-loop operation. The kiln still needs skilled operators. It just doesn't need them watching a camera feed at 3am to catch something that software can catch faster and more consistently.</div>
+        <div class="cwhy"><strong>Why this works:</strong> The headline leads with a cost that's already bleeding before Ripik is in the picture. That's the right emotional starting point for a cement plant manager who has been living with the status quo long enough to know what it costs. The copy doesn't try to explain computer vision. It explains what gets better and by how much.</div>
+      </div>
+    </div>
+
+    <!-- COPY 3 -->
+    <div class="cex reveal">
+      <div class="cex-top">
+        <span class="cex-ch">Product launch &nbsp;&#183;&nbsp; Internal enablement email to sales team</span>
+        <span class="cbadge launch">Launch</span>
+      </div>
+      <div class="cex-body">
+        <div class="ched">New asset ready: Steel conveyor one-pager. Here's how to use it and when not to.</div>
+        <div class="ctxt">The steel conveyor one-pager is in the shared drive. Before you forward it to every plant contact, read this first. It was written specifically for the plant maintenance lead, not the COO or the CDO. The ROI math on page two assumes a plant running two shifts with mid-range downtime frequency. If your customer has a different profile, the numbers won't land the right way and it'll read like a generic vendor sheet.</div>
+        <div class="ctxt">Where it works well: late-stage conversations where the plant team is already bought in but needs something to hand up the chain. Leave-behind after a site visit. Not the opening email to a cold prospect. If you're unsure whether it's the right asset for a specific deal, reply to this email and we'll figure it out together.</div>
+        <div class="cwhy"><strong>Why this works:</strong> Most sales enablement emails are the equivalent of "here's the thing, go use it." This one tells reps what the asset is for, who it's not for, and when to ask for help. That's the difference between a sales team that uses what PMM produces and a shared drive full of things nobody touches.</div>
+      </div>
+    </div>
+
+    <!-- COPY 4 -->
+    <div class="cex reveal">
+      <div class="cex-top">
+        <span class="cex-ch">Sales enablement &nbsp;&#183;&nbsp; Competitive objection card (Sight Machine / generic AI platform)</span>
+        <span class="cbadge sales">Enablement</span>
+      </div>
+      <div class="cex-body">
+        <div class="ched">When they say "we're already talking to Sight Machine"</div>
+        <div class="ctxt">Don't argue. Agree that Sight Machine is a serious platform, then ask one question: "That makes sense. The question that usually comes up once a plant like yours gets into implementation is around whether the models they deploy are pre-trained on your specific process conditions or whether your team needs to build and maintain that model layer yourselves. Is that something they've given you a clear answer on?" Then stop talking.</div>
+        <div class="ctxt">If the answer is "we haven't asked," the conversation has just shifted. If the answer is "they said we'd customize it ourselves," you've opened the door to Ripik's industrial-native positioning without having to attack a competitor directly. The follow-up: "Ripik's models are trained on real process data from 100+ deployments across exactly these kinds of plants. That's a meaningful head start, especially if your team doesn't want to spend the first year building what the platform should have brought in already."</div>
+        <div class="cwhy"><strong>Why it works:</strong> The instinct when a competitor comes up is to immediately list your advantages. That usually triggers defensiveness. This card tells the rep to agree first, then open a specific gap with a question instead of a claim. Industrial-native model training is a real differentiator and this is how you surface it without it sounding like a sales script.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- 05 OTHER WORK -->
+<section id="work" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="sec-ey reveal">
+      <span class="sec-num">Part 05</span>
+      <span class="sec-nm">Other Relevant Work</span>
+    </div>
+    <div class="wgrid reveal">
+      <a href="https://bhanuexcalibur.github.io/Boundless-PoW/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">B2B messaging &nbsp;&#183;&nbsp; Compliance infra</div>
+        <h4>Boundless: Messaging Audit</h4>
+        <p>Three-buyer messaging rewrite for a compliance infrastructure product. One platform, three very different stakeholders with completely different emotional registers. The same structural challenge Ripik faces selling to plant heads, COOs, and digital transformation leads in the same deal.</p>
+        <span class="warr">&#8594;</span>
+      </a>
+      <a href="https://bhanuexcalibur.github.io/Canonical_PoW/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">Full PoW &nbsp;&#183;&nbsp; Enterprise infrastructure</div>
+        <h4>Canonical: Ubuntu Core PoW</h4>
+        <p>Full PMM PoW for Canonical's IoT OS. Heavy B2B, technical product, multiple buyer types across engineering, operations, and procurement. The same challenge of translating a genuinely complex platform into language that earns trust at each level of the buying committee.</p>
+        <span class="warr">&#8594;</span>
+      </a>
+      <a href="https://bhanuexcalibur.github.io/Stripe_PoW/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">Full PoW &nbsp;&#183;&nbsp; Payments infra</div>
+        <h4>Stripe: Proof of Work</h4>
+        <p>Pricing narrative audit, GTM brief, and segment-specific copy for Stripe. The core challenge maps directly here: the product is deeply technical, the buyers are diverse, and the story has to work across all of them without flattening the message into something generic.</p>
+        <span class="warr">&#8594;</span>
+      </a>
+      <a href="https://bhanuexcalibur.github.io/RelayFi_PoW/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">Full PoW &nbsp;&#183;&nbsp; SMB fintech</div>
+        <h4>Relay Financial: Proof of Work</h4>
+        <p>Full PMM PoW covering messaging audit, GTM brief, persona mapping, and copy for three distinct buyer types. Shows the methodology I'd bring to Ripik's vertical expansion: understand what's already working, find the gaps, build the assets that close them.</p>
+        <span class="warr">&#8594;</span>
+      </a>
+      <a href="https://bhanuexcalibur.github.io/RevPoints_Audit/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">Growth audit &nbsp;&#183;&nbsp; Loyalty / Fintech</div>
+        <h4>Revolut RevPoints: Growth Audit</h4>
+        <p>Full audit of RevPoints' 53M dormant user problem, with an interactive activation calculator and 30-60-90 day reactivation plan. Relevant for the structured audit methodology and how I move from observation to a recommendation someone can actually act on.</p>
+        <span class="warr">&#8594;</span>
+      </a>
+      <a href="https://bhanuexcalibur.github.io/Altitude_LandingPage/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">Landing page &nbsp;&#183;&nbsp; Fintech infra</div>
+        <h4>Altitude: Stablecoin Business Account</h4>
+        <p>Repositioned landing page for a complex financial infrastructure product. The core challenge is the same as Ripik's: translating genuinely technical infrastructure into copy that earns trust before asking for a commitment, written for buyers who don't have time to read the architecture docs.</p>
+        <span class="warr">&#8594;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- SIGNATURE -->
+<div class="wrap">
+  <div class="sig reveal">
+    <div>
+      <div class="sig-name">Bhanu <span>Kumar</span></div>
+      <div class="sig-det">
+        <a href="mailto:bhanukumar0902@gmail.com">bhanukumar0902@gmail.com</a><br>
+        <a href="https://linkedin.com/in/bhanuexcalibur" target="_blank" rel="noopener">linkedin.com/in/bhanuexcalibur</a> &nbsp;&#183;&nbsp;
+        <a href="https://x.com/excaliburbhanu" target="_blank" rel="noopener">@excaliburbhanu</a>
+      </div>
+    </div>
+    <div class="sig-btns">
+      <a class="sbtn pri" href="mailto:bhanukumar0902@gmail.com">
+        Get in touch
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2.5 6.5h8M7.5 3.5l3 3-3 3" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="sbtn ghost" href="https://drive.google.com/file/d/1KqU7sHLBqJm1_OTadMOdPitX5UEy8VQ7/view" target="_blank" rel="noopener">Full resume &#8594;</a>
+    </div>
+  </div>
+</div>
+
+<script>
+/* NAV */
+function toggleMob(){
+  document.getElementById('mob').classList.toggle('open');
+  document.getElementById('hbg').classList.toggle('open');
+}
+function closeMob(){
+  document.getElementById('mob').classList.remove('open');
+  document.getElementById('hbg').classList.remove('open');
+}
+
+/* TABS */
+function swTab(id, btn){
+  document.querySelectorAll('.apanel').forEach(function(p){ p.classList.remove('on'); });
+  document.querySelectorAll('.tbtn').forEach(function(b){ b.classList.remove('on'); });
+  document.getElementById('ap-'+id).classList.add('on');
+  btn.classList.add('on');
+}
+
+/* BUYER MESSAGING */
+var buyers = {
+  planthead: {
+    tag: 'Buyer: Plant Head / VP Operations',
+    hed: 'You\u2019ve had three unplanned shutdowns in the last quarter. The post-mortem always says the same thing: the signs were there, they just weren\u2019t visible early enough.',
+    body: 'Ripik.AI puts vision AI on the exact processes where those early signs show up, conveyor belts, kilns, blast furnaces, switchyard assets, before they become the kind of failures that end up in the incident report. The system doesn\u2019t replace your operators. It gives them a feed of what\u2019s actually happening in real time rather than what the sensors suggest might be happening. <strong>One steel plant cut conveyor-related downtime by 70%. A cement plant reduced crusher blockages by 82%. A power plant cut temperature-related switchyard failures by 70%.</strong> These results came from plants with experienced operators and existing monitoring systems. The existing systems just couldn\u2019t see what the cameras can.'
+  },
+  coo: {
+    tag: 'Buyer: COO / Business Head',
+    hed: 'The ROI question is simple: what does one unplanned production shutdown cost you, and how many do you have in a year?',
+    body: 'Ripik.AI customers are typically recovering 70% to 82% of those events within the first few months of deployment. On a cement kiln, that translates to roughly $400k in annual fuel savings per kiln from closed-loop fuel management alone, before counting the cost of avoided downtime. Deployment takes under a week. Integration goes into existing DCS and MES systems without a months-long implementation project. <strong>The question a COO should actually ask is not whether the ROI is there. It\u2019s what the 12-month number looks like against the cost of the license, and whether you want your team spending engineering cycles managing that calculation manually when the platform already has it.</strong> Ripik can walk through that math for your specific plant profile before the contract is signed.'
+  },
+  cdo: {
+    tag: 'Buyer: CDO / Digital Transformation Lead',
+    hed: 'You\u2019ve seen too many AI pilots that worked in a controlled environment and failed when they hit the shop floor. The question you\u2019re actually asking is whether this one is different.',
+    body: 'Ripik.AI was built specifically for heavy process industry environments, not adapted from general computer vision. The models are trained on actual steel plant conditions, actual cement kiln behavior, actual conveyor wear patterns from 100+ live deployments. That matters because a model that hasn\u2019t seen the dust, the lighting variation, the temperature shifts, and the material inconsistencies your plant actually produces will perform differently in production than it did in the demo. <strong>Ripik integrates with your existing camera infrastructure, DCS, and MES stack. Deployment is live in under a week. You don\u2019t need to build a data science team to maintain it.</strong> The 100+ deployments aren\u2019t case studies. They\u2019re a reference list. Any CDO doing due diligence can call the plants that are already running it.'
+  }
+};
+
+function swBuyer(type, card){
+  document.querySelectorAll('.ptab').forEach(function(c){ c.classList.remove('on'); });
+  card.classList.add('on');
+  var d = buyers[type];
+  document.getElementById('p-tag').textContent = d.tag;
+  document.getElementById('p-hed').textContent = d.hed;
+  document.getElementById('p-body').innerHTML = d.body;
+  var prompt = document.getElementById('p-prompt');
+  if(prompt) prompt.style.display = 'none';
+  var out = document.getElementById('p-output');
+  out.classList.add('vis');
+  out.style.opacity = '0';
+  out.style.transform = 'translateY(8px)';
+  out.style.transition = 'opacity 0.28s ease, transform 0.28s ease';
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      out.style.opacity = '1';
+      out.style.transform = 'translateY(0)';
+    });
+  });
+}
+
+/* READING BAR */
+window.addEventListener('scroll', function(){
+  var bar = document.getElementById('rbar');
+  var doc = document.documentElement;
+  var scrolled = doc.scrollTop / (doc.scrollHeight - doc.clientHeight) * 100;
+  if(bar) bar.style.width = scrolled + '%';
+});
+
+/* SCROLL REVEAL */
+if('IntersectionObserver' in window){
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); }
+    });
+  },{threshold:0.07,rootMargin:'0px 0px -10px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ obs.observe(el); });
+} else {
+  document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+}
+window.addEventListener('load', function(){
+  document.querySelectorAll('.reveal').forEach(function(el){
+    var rect = el.getBoundingClientRect();
+    if(rect.top < window.innerHeight - 20) el.classList.add('in');
+  });
+});
+</script>
+</body>
+</html>
